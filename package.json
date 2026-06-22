@@ -1,0 +1,60 @@
+{
+  "name": "@humalike/openclaw-social-learning",
+  "version": "0.1.2",
+  "description": "OpenClaw plugin that makes the agent fit a group's voice using the Humalike Social Learning API.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wsobinski/openclaw-social-learning.git"
+  },
+  "homepage": "https://github.com/wsobinski/openclaw-social-learning#readme",
+  "bugs": {
+    "url": "https://github.com/wsobinski/openclaw-social-learning/issues"
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "humalike",
+    "social-learning",
+    "agent"
+  ],
+  "openclaw": {
+    "extensions": [
+      "./src/index.ts"
+    ],
+    "runtimeExtensions": [
+      "./dist/index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.6.9",
+      "minGatewayVersion": "2026.6.9"
+    },
+    "build": {
+      "openclawVersion": "2026.6.9",
+      "pluginSdkVersion": "2026.6.9"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/tests/*.test.js",
+    "clean": "rm -rf dist dist-test",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.0",
+    "openclaw": "^2026.6.9",
+    "typescript": "^5.9.3"
+  },
+  "files": [
+    "src",
+    "dist",
+    "openclaw.plugin.json",
+    "README.md",
+    "SKILL.md",
+    "VERIFY.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ]
+}

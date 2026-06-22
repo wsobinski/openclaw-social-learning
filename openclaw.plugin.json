@@ -1,0 +1,79 @@
+// Native OpenClaw plugin manifest. Parsed with JSON5 (comments + trailing
+// commas allowed). The `id` is what you reference in `plugins.entries.<id>`.
+{
+  "id": "social-learning",
+  "name": "Humalike Social Learning",
+  "description": "Makes the agent fit a group's voice. Sends the conversation transcript to the Humalike Social Learning API and injects the returned voice card into the agent's turn so replies match the room's norms, tone, and slang.",
+  "version": "0.1.2",
+  "enabledByDefault": false,
+  // Hook plugins must load at gateway startup to register their hooks.
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "apiKey": {
+        "type": "string",
+        "description": "Humalike API key (ak_...). May be omitted here and supplied via the HUMALIKE_API_KEY environment variable instead."
+      },
+      "serviceUrl": {
+        "type": "string",
+        "description": "Base URL of the Humalike API.",
+        "default": "https://api.humalike.com"
+      },
+      "refreshEveryTurns": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Re-extract the voice card after this many agent turns.",
+        "default": 5
+      },
+      "maxMessages": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Most recent messages to send to the API per extraction.",
+        "default": 100
+      },
+      "minMessages": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Skip extraction until the thread has at least this many messages (too little signal otherwise).",
+        "default": 4
+      },
+      "injectInto": {
+        "type": "string",
+        "enum": ["user", "system"],
+        "description": "Where to inject the voice card. 'user' appends it to the user-turn context (preserves system-prompt caching, recommended); 'system' appends it to the system prompt.",
+        "default": "user"
+      },
+      "agentSpeakerName": {
+        "type": "string",
+        "description": "Label used for the agent's own messages in the transcript sent to the API.",
+        "default": "assistant"
+      },
+      "requestTimeoutMs": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Timeout for the extraction request.",
+        "default": 8000
+      },
+      "logRequests": {
+        "type": "boolean",
+        "description": "Log each extraction request/outcome at debug level.",
+        "default": false
+      }
+    }
+  },
+  "uiHints": {
+    "apiKey": {
+      "label": "Humalike API key",
+      "placeholder": "ak_...",
+      "sensitive": true
+    },
+    "serviceUrl": {
+      "label": "Service URL",
+      "placeholder": "https://api.humalike.com"
+    }
+  }
+}
