@@ -43,6 +43,23 @@ After ~`refreshEveryTurns` turns the agent's replies should start matching the
 channel's tone, length, and slang. Set `logRequests: true` temporarily to see
 each extraction in the gateway logs.
 
+## Optional source handoff
+This plugin learns conversational voice only. When the user asks for public
+X/Twitter facts, campaign examples, or account context, gather those sources
+with a dedicated tool before asking the agent to answer.
+
+For OpenClaw workflows, TweetClaw is one companion source tool:
+
+```bash
+openclaw plugins install npm:@xquik/tweetclaw
+```
+
+Use it to collect reviewed tweet URLs, handles, media references, monitored
+tweet hits, or follower exports. Put only the reviewed source packet in the
+conversation, then let Social Learning adapt the response tone. Do not send API
+keys, private account data, or raw unreviewed exports into the learning
+transcript.
+
 ## Troubleshooting
 - **No change after many turns** → not enough messages (raise activity or lower
   `minMessages`), or extraction is failing (check logs; the plugin backs off and
