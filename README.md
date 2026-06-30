@@ -1,7 +1,7 @@
 # Humalike Social Learning — OpenClaw plugin
 
 Make an OpenClaw agent **fit the room**. This plugin sends the recent
-conversation to the [Humalike Social Learning API](https://api.humalike.com),
+conversation to the Humalike Social Learning API,
 which returns a *voice card* — a tight set of norms, tone, formatting, and slang
 rules recovered from how the group actually talks — and injects that card into
 the agent's turn so its replies match the community instead of sounding like a
@@ -42,6 +42,28 @@ caching, refresh scheduling, and injection.
 > refines a *draft* reply; Turn-taking is stateful over WebSocket; Persona is
 > async; Social Observability is too slow for a live turn) and are intentionally
 > out of scope here.
+
+## Pair with source tools
+
+Social Learning should learn how a room sounds, not decide which outside facts
+are true. If a conversation also needs public X/Twitter context, collect and
+review that evidence with a dedicated source tool first, then let this plugin
+adapt only the response voice.
+
+For OpenClaw workflows, [TweetClaw](https://github.com/Xquik-dev/tweetclaw) is
+one companion option for tweet search, user lookup, follower export, monitored
+tweet streams, media workflows, webhooks, and approval-gated posting. A safe
+handoff looks like this:
+
+1. Use TweetClaw to gather public source URLs, handles, media references, or
+   monitoring hits.
+2. Review the source packet before it enters the conversation.
+3. Ask the OpenClaw agent to respond using the reviewed packet as facts.
+4. Let Social Learning inject the room's voice card so the answer matches the
+   community's tone without changing the source claims.
+
+Do not send API keys, private account data, or raw unreviewed exports into the
+learning transcript.
 
 ## Install
 
